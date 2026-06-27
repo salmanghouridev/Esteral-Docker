@@ -1,0 +1,22 @@
+module q9:
+
+input B;
+output A, C;
+
+% Loop and Abort (Q9):
+% - If B occurs at the third clock tick:
+%   * Tick 1: Body executes 'pause'.
+%   * Tick 2: Body resumes, executes 'emit A', and pauses.
+%   * Tick 3: B occurs. Because it is a strong abort, the body is preempted
+%     at the start of the tick. The execution of 'emit C' is skipped,
+%     and control exits the abort block.
+%   * The loop immediately restarts, executing the abort block again from the beginning,
+%     pausing at the first 'pause' of the body.
+loop
+  abort
+    pause; emit A;
+    pause; emit C;
+  when B
+end loop
+
+end module

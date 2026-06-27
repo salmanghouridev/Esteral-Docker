@@ -1,0 +1,24 @@
+module q8b:
+
+input B;
+output C, D;
+output B_out; % renaming signal B to avoid naming collision in output
+
+% Trap and Parallel Execution (Q8b):
+% - If S1 starts:
+%   * Tick 1: Branch 1 executes 'emit B_out' and pauses.
+%     Branch 2 pauses.
+%   * Tick 2: Branch 1 resumes, executes 'emit B_out', and exits T.
+%     Branch 2 resumes, checks if B_out is present (which it is, emitted by Branch 1
+%     at this same tick!), and executes 'emit C'.
+%   * The trap exits, terminating the parallel block and executing 'emit D'.
+trap T in
+  [
+    emit B_out; pause; emit B_out; exit T
+  ||
+    pause; present B_out then emit C end
+  ]
+end trap;
+emit D
+
+end module

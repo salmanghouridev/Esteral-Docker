@@ -1,0 +1,19 @@
+module q5b:
+
+output A, B, C;
+
+% Parallel Feedforward Trace (Tick 2):
+% - At Tick 1: Both branches hit the first pause.
+% - At Tick 2:
+%   * Branch 1 resumes, emits A, then checks if B is present.
+%   * Branch 2 resumes, checks if A is present. Since A was emitted by Branch 1
+%     at this same tick, it is present! Branch 2 executes 'emit B'.
+%   * Since B is now present, Branch 1's present check succeeds and executes 'emit C'.
+% - Result at Tick 2: A, B, and C are all emitted together.
+[
+  pause; emit A; present B then emit C end; pause; emit A
+||
+  pause; present A then emit B end
+]
+
+end module

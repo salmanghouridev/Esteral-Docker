@@ -1,0 +1,45 @@
+module trap_example:
+
+output outX : integer;
+output outY : integer;
+output outZ : integer;
+output outU : integer;
+
+% Trap Preemption and Nested Traps:
+% - A 'trap' block is an exception handling/escape construct.
+% - 'exit T' immediately terminates execution of the trap block T.
+% - In case of parallel exits, the OUTERMOST trap takes precedence.
+%
+% Tracing this block:
+% 1. X is set to 10.
+% 2. Y is set to 20 and T2 is exited (innermost trap).
+% 3. Z is set to 30 and T1 is exited (outermost trap).
+% 4. Because T1 is exited, the entire outer trap block terminates immediately:
+%    - The assignment 'Z := 40' is skipped.
+%    - The assignment 'U := 50' (following the inner trap) is skipped.
+%    - Outermost trap T1 preemption overrides innermost T2 preemption.
+var X : integer, Y : integer, Z : integer, U : integer in
+  X := 0;
+  Y := 0;
+  Z := 0;
+  U := -1;
+  trap T1 in
+    trap T2 in
+      [
+        X := 10
+      ||
+        Y := 20; exit T2
+      ||
+        Z := 30; exit T1; Z := 40
+      ]
+    end trap;
+    U := 50
+  end trap;
+
+  emit outX(X);
+  emit outY(Y);
+  emit outZ(Z);
+  emit outU(U)
+end var
+
+end module

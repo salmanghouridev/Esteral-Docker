@@ -1,0 +1,29 @@
+module Test:
+
+input S1 : integer;
+output S2 : integer;
+output S3 : integer;
+
+loop
+  % Local valued signal 'S' carrying an integer value.
+  % Its scope is restricted to this loop iteration block.
+  signal S : integer in
+    [
+      % Branch 1: Emits S(0) at Tick 1. Then awaits S1. Emits S(1) when S1 occurs.
+      emit S(0);
+      await S1;
+      emit S(1)
+    ||
+      % Branch 2: Emits S2 with the current value of S (?S).
+      % At Tick 1, S is emitted with value 0, so S2(0) is emitted.
+      % Then it awaits the next occurrence of S. When S is emitted with value 1,
+      % it resumes and emits S3(?S) which will be S3(1).
+      emit S2(?S);
+      await S;
+      emit S3(?S)
+    ]
+  end signal;
+  pause;
+end loop
+
+end module

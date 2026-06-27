@@ -1,0 +1,13 @@
+module Test:
+
+
+input B;
+output A;
+
+loop
+  
+  await B;
+  emit A;
+end loop;
+
+end module

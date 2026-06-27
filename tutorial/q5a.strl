@@ -1,0 +1,17 @@
+module q5a:
+
+output S, T, U;
+
+% Synchronous broadcast:
+% Since the three branches run in parallel, Branch 2 emits S at Tick 1.
+% This emission is instantly visible to both Branch 1 and Branch 3 in Tick 1.
+% Therefore, S, T, and U are all emitted at Tick 1.
+[
+  present S then emit T end
+||
+  emit S
+||
+  present S then emit U end
+]
+
+end module

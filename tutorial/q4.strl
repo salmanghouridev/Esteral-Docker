@@ -1,0 +1,33 @@
+module weak_abort_example:
+
+input B, E;
+output A, D, M, K, L, C;
+
+% Weak Abort is a weak preemption operator.
+% Unlike strong abort, which halts the body *before* it runs in the preemption tick,
+% weak abort allows the body to execute its actions for that tick first, and then
+% terminates the block.
+%
+% If B and E occur on Tick 3 (second clock tick after start):
+% - Because it is a weak abort, the body resumes from the second pause.
+% - It detects E, executes 'emit A' and 'emit D'.
+% - Then preemption occurs, aborting the block (skipping 'pause; emit M').
+% - Finally, 'emit C' is executed.
+% Output will be: A, D, C (all in Tick 3!).
+weak abort
+  pause; pause;
+  present E then
+    emit A;
+    emit D;
+    pause;
+    emit M;
+  else
+    emit K;
+    emit L;
+  end;
+  pause;
+when B;
+
+emit C;
+
+end module

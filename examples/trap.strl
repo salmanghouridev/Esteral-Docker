@@ -1,0 +1,33 @@
+module trap_example:
+
+output outX : integer;
+output outY : integer;
+output outZ : integer;
+output outU : integer;
+
+var X : integer, Y : integer, Z : integer, U : integer in
+  X := 0;
+  Y := 0;
+  Z := 0;
+  U := -1;
+  trap T1 in
+    trap T2 in
+      [
+        X := 10
+      ||
+        Y := 20; exit T2
+      ||
+        Z := 30; exit T1; Z := 40
+      ]
+    end trap;
+    U := 50
+  end trap;
+
+  % Emit the variable values as signals so the driver can see them
+  emit outX(X);
+  emit outY(Y);
+  emit outZ(Z);
+  emit outU(U)
+end var
+
+end module

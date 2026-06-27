@@ -1,0 +1,24 @@
+module q1_standard:
+
+output A, B;
+
+[
+
+  emit A; pause; pause; emit A
+||
+ 
+  await A; emit B
+]
+
+end module
+
+
+
+
+
+  % Branch 1: Emits A on Tick 1, pauses twice, and emits A on Tick 3.
+
+ % Branch 2: Standard await waits for the *next* occurrence of A.
+  % It ignores A on Tick 1 (since standard await is not immediate).
+  % It resumes on Tick 3 when Branch 1 emits A again, then emits B.
+ 

@@ -1,0 +1,23 @@
+module abort_example:
+
+input B;
+output A, C;
+
+% Abort is a strong preemption operator.
+% It monitors the abort condition signal 'B' at each tick.
+%
+% Key rules of abort:
+% 1. Abort does NOT check the condition at the first tick (start of program).
+%    Therefore, if B is present at Tick 1, the body executes anyway.
+% 2. If B occurs at Tick 2 (during the second pause), the body is preempted.
+%    The body is terminated instantly, skipping 'emit A', and 'emit C' is executed.
+abort
+  pause;
+  pause;
+  emit A;
+  pause;
+when B;
+
+emit C;
+
+end module

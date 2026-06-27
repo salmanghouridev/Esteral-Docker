@@ -1,0 +1,18 @@
+module Test:
+
+input B;
+output A;
+
+loop
+
+  present B then emit A; end;
+  pause;
+end loop
+
+end module
+
+
+% Corrected: The pause must be reached on every path through the loop.
+  % If we put pause inside 'present B then ... pause; end', then when B is false,
+  % the loop would restart immediately without passing any pause, causing a compiler error.
+  

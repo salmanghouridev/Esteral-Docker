@@ -1,0 +1,16 @@
+module hello:
+
+input A, R;
+output B;
+
+every R do
+  [
+    await A
+  ||
+    await B
+  ];
+
+  emit B;
+end every
+
+end module

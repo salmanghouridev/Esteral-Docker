@@ -1,0 +1,21 @@
+module q5c:
+
+input A, B, R;
+output O;
+
+% Parallel Join and Reset:
+% - The parallel block '[await A || await B]' waits for both signals to be present
+%   (either at the same tick or different ticks).
+% - Once both have occurred, it executes 'emit O'.
+% - The 'every R do' wrapper resets this entire state machine immediately
+%   whenever R occurs.
+every R do
+  [
+    await A
+  ||
+    await B
+  ];
+  emit O
+end every
+
+end module

@@ -1,0 +1,18 @@
+module q12:
+
+input C;
+output A, B;
+
+% C Loop to Esterel Conversion:
+% - Translates a C switch-state construct into structured reactive code.
+% - 's = 0' state is represented by executing 'emit A' and pausing.
+% - 's = 1' state is represented by waiting for C ('await C'), then emitting B and pausing.
+loop
+  emit A;
+  pause;
+  await C;
+  emit B;
+  pause;
+end loop
+
+end module

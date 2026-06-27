@@ -1,0 +1,23 @@
+module q8a:
+
+input B;
+output A, C, D;
+
+% Trap and Parallel Execution (Q8a):
+% - If B is present in the first clock tick (Tick 1):
+%   * Branch 2 detects B, and emits C.
+%   * Branch 1 executes 'pause' and suspends.
+% - In the second tick (Tick 2):
+%   * Branch 1 resumes, executes 'emit A', and calls 'exit T'.
+%   * The trap T is exited, terminating the parallel block.
+%   * Control passes outside, and 'emit D' is executed.
+trap T in
+  [
+    pause; emit A; exit T
+  ||
+    present B then emit C end
+  ]
+end trap;
+emit D
+
+end module

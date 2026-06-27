@@ -1,0 +1,7 @@
+# Ignore all compiler-generated files in the root folder only
+/*.c
+/*.main.c
+/*.exec
+
+# macOS system files
+.DS_Store

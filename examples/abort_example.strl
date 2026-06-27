@@ -1,0 +1,15 @@
+module abort_example:
+
+input B;
+output A, C;
+
+abort
+  pause;
+  pause;
+  emit A;
+  pause;
+when B;
+
+emit C;
+
+end module

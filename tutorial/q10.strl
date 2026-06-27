@@ -1,0 +1,21 @@
+module q10:
+
+input B;
+output A;
+
+% Suspend Preemption:
+% - The 'suspend ... when B' construct halts the execution of its body
+%   in any tick where B is present, preserving its current state (freeze-frame).
+% - Suspend does not check the condition S at the very first step (start).
+% - If B is present at Ticks 1, 3, and 7:
+%   * Tick 1: B is ignored (first step rule). Body runs, executes 'emit A', and pauses (State 1).
+%   * Tick 2: B is absent. Body resumes, pauses (State 2).
+%   * Tick 3: B is present. Body is suspended. Its state is frozen in State 2. No actions occur.
+%   * Tick 4: B is absent. Body resumes from State 2, restarts loop, executes 'emit A', and pauses (State 1).
+suspend
+  loop
+    emit A; pause; pause;
+  end loop
+when B
+
+end module

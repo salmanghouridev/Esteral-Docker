@@ -1,0 +1,11 @@
+module hello:
+
+input A;
+output B;
+
+loop
+  await A;
+  emit B;
+end loop
+
+end module

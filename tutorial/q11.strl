@@ -1,0 +1,27 @@
+module Vending:
+
+input F, T;
+output M;
+
+% Vending Machine Controller:
+% - Takes coins: F (5 cents) and T (10 cents).
+% - Dispenses mint M when 15 cents is accumulated.
+% - No change is given.
+% - Uses a local variable 'm' inside a loop.
+% - A trap WAIT is used to exit the inner loop once the sum is reached.
+loop
+  var m := 0 : integer in
+    trap WAIT in
+      loop
+        present F then m := m + 5; end;
+        present T then m := m + 10; end;
+        if m >= 15 then exit WAIT end;
+        pause;
+      end loop
+    end trap;
+    emit M;
+    pause;
+  end var;
+end loop
+
+end module

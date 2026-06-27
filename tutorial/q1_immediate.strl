@@ -1,0 +1,19 @@
+module q1_immediate:
+
+output A, B;
+
+[
+  
+  emit A; pause; pause; emit A
+||
+  
+  await immediate A; emit B
+]
+
+end module
+
+% Branch 1: Emits A on Tick 1, pauses twice, and emits A on Tick 3.
+  
+ % Branch 2: 'await immediate A' checks if S is present in the *current* instant (Tick 1).
+  % Since Branch 1 emits A at Tick 1, the await completes immediately, and B is emitted at Tick 1.
+ 
